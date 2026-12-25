@@ -98,3 +98,12 @@ button:disabled { opacity: .6; cursor: default; }
 /* Inicial en el sello de cera: gira junto con la solapa */
 .sello { position: absolute; top: 0; left: 0; width: 100%; height: calc(var(--an) * .5); transform-origin: top; pointer-events: none; }
 .sello b { position: absolute; left: 49.4%; top: 81.6%; color: var(--sello); font: 600 calc(var(--an) * var(--letra, .115))/1 var(--titulos); white-space: nowrap; transform: translate(-50%, -50%); text-shadow: -.02em -.025em .01em var(--sello-luz), .02em .03em .02em var(--sello-sombra), 0 .05em .06em rgb(0 0 0 / .4); }
+/* Canción: YouTube pide que el video mida por lo menos 200 px y no quede tapado */
+#musica, .reproductor { position: relative; z-index: 1; margin-top: 1.4rem; }
+#musica { background: var(--claro); }
+#musica:hover { background: var(--medio); }
+.reproductor { z-index: 10; display: grid; width: min(100%, 22.5rem); overflow: hidden; border-radius: .75rem; background: var(--fuerte); }
+.reproductor iframe { display: block; width: 100%; height: 200px; border: 0; }
+.reproductor button { min-height: 2.75rem; border-radius: 0; font-size: 1rem; }
+.reproductor :focus-visible { outline-color: #fff; outline-offset: -4px; }
+.principal:has(.reproductor:not([hidden])) { padding-block: 6rem 7rem; }

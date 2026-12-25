@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-color="superheroes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<title>Tienes una invitación</title>
+<meta property="og:title" content="Tienes una invitación">
+<meta property="og:description" content="Toca para abrirla y confirmar si vas.">
+<meta property="og:image" content="https://ulisesgp.github.io/invitaciones/img/superheroes/vista-previa.jpg">
+<meta name="theme-color" content="#093690">
+<link rel="icon" href="../img/superheroes/icono-sobre.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../img/superheroes/icono-sobre.png">
+<link rel="stylesheet" href="../css/invitacion.css">
+<link rel="stylesheet" href="../css/colores.css">
+<script src="../js/cerrada.js"></script>
+</head>
+<body>
+<noscript>Esta invitación necesita JavaScript.</noscript>
+<div class="portada" id="portada">
+  <div class="escena" id="escena">
+    <div class="camara" id="camara">
+      <picture><source media="(orientation: landscape)" srcset="../img/superheroes/fondo-ancho.webp"><img class="fondo" src="../img/superheroes/fondo-alto.webp" alt=""></picture>
+      <button class="sobre" id="sobre" type="button" aria-label="Abrir la invitación">
+        <img class="solapa" src="../img/superheroes/sobre-solapa.webp" alt="" width="900" height="462">
+        <img class="forro" src="../img/superheroes/sobre-forro.webp" alt="" width="900" height="560">
+        <span class="carta"><span data-titulo></span><b data-nombre></b></span>
+        <img class="bolsillo" src="../img/superheroes/sobre-bolsillo.webp" alt="" width="900" height="560">
+        <img class="solapa-cerrada" src="../img/superheroes/sobre-solapa-cerrada.webp" alt="" width="900" height="450">
+        <img class="cerrado" src="../img/superheroes/sobre-cerrado.webp" alt="" width="900" height="560">
+        <span class="sello" aria-hidden="true"><b id="inicial"></b></span>
+      </button>
+    </div>
+    <div id="petalos"></div>
+    <p class="titulo">Tienes una invitación</p>
+    <p class="pista">Toca el sobre para abrirla</p>
+    <div class="velo"></div>
+  </div>
+  <div class="controles" id="controles" hidden>
+    <button type="button" id="pausa" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icono-pausa" d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button>
+    <input type="range" id="avance" min="0" max="1000" value="0" aria-label="Avance de la escena">
+    <button type="button" id="saltar">Saltar</button>
+  </div>
+</div>
+
+<div class="espera" id="espera"><p id="espera-texto" role="status">Abriendo tu invitación…</p><button type="button" id="reintentar" hidden>Intentar otra vez</button></div>
+<div class="marca" id="marca" hidden></div>
+
+<main id="invitacion">
+  <section class="principal">
+    <img class="arriba" src="../img/superheroes/flores-arriba.webp" alt="" width="514" height="309">
+    <p class="xv" data-titulo></p>
+    <h1 id="nombre" class="nombre" tabindex="-1" data-nombre></h1>
+    <p class="fecha" id="fecha"></p>
+    <p class="para" id="para"></p>
+    <button type="button" class="suave" id="musica" hidden>♪ Escuchar la canción</button>
+    <div class="reproductor" id="reproductor" hidden><button type="button" id="quitar-musica">Quitar la música</button></div>
+    <img class="abajo" src="../img/superheroes/flores-abajo.webp" alt="" width="478" height="312">
+    <p class="baja" aria-hidden="true">Desliza ↓</p>
+  </section>
+
+  <section class="cuenta" id="cuenta"><div class="bloque">
+    <h2>Faltan</h2>
+    <div class="numeros" role="timer" aria-live="off">
+      <div><strong id="d">0</strong>días</div><div><strong id="h">0</strong>horas</div><div><strong id="m">0</strong>min</div><div><strong id="s">0</strong>seg</div>
+    </div>
+  </div></section>
+
+  <section class="bloque">
+    <h2 id="frase"></h2>
+    <dl class="lugares" id="lugares"></dl>
+  </section>
+
+  <section class="asistencia"><div class="bloque">
+    <h2 id="pregunta">¿Vas a venir?</h2>
+    <p id="limite"></p>
+    <form id="confirmar">
+      <fieldset><legend>¿Nos acompañas?</legend>
+        <label><input type="radio" name="va" value="si" checked>Sí voy</label>
+        <label><input type="radio" name="va" value="no">No puedo ir</label></fieldset>
+      <label id="cuantos">¿Cuántos van?<select name="personas"></select></label>
+      <p class="error" id="error" role="alert"></p>
+      <button>Confirmar asistencia</button>
+    </form>
+    <div class="respuesta" id="respuesta" role="status" tabindex="-1" hidden></div>
+  </div></section>
+
+  <footer class="pie">
+    <button type="button" class="suave" id="otra">Ver el sobre otra vez</button>
+  </footer>
+</main>
+
+<script src="../js/config.js"></script>
+<script src="../js/disenos.js"></script>
+<script src="../js/comun.js"></script>
+<script src="../js/invitacion.js"></script>
+</body>
+</html>

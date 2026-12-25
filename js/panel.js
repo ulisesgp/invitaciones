@@ -38,7 +38,7 @@ function formulario(e) {
     crear("div", { className: "dos" }, campo(`lugar${n}`, "Qué es", { maxLength: 30, placeholder: ejemplo }), campo(`hora${n}`, "Hora", { type: "time" })),
     campo(`sitio${n}`, "Nombre del lugar", { maxLength: 120 }), campo(`mapa${n}`, "Dirección o enlace de Google Maps", { maxLength: 400 }));
   const tipo = crear("select", { name: "tipo" }, ...Object.entries(TIPOS).map(([k, t]) => crear("option", { value: k, selected: e?.tipo === k }, t.nombre)));
-  const colores = crear("fieldset", {}, crear("legend", {}, "Color de la invitación"), crear("div", { className: "colores" }, ...Object.entries(COLORES).map(([k, t]) =>
+  const colores = crear("fieldset", {}, crear("legend", {}, "Color o diseño de la invitación"), crear("div", { className: "colores" }, ...Object.entries(COLORES).map(([k, t]) =>
     crear("label", {}, crear("input", { type: "radio", name: "color", value: k, checked: colorDe(e) === k }), sobreDe(k), crear("span", {}, t)))));
   const error = crear("p", { className: "error", role: "alert" });
   const salir = () => { cerrarFicha(); pintar(); };
@@ -57,6 +57,7 @@ function formulario(e) {
     crear("div", { className: "dos" }, crear("label", {}, "Qué evento es", tipo), campo("nombre", "Quién festeja", { maxLength: 40, placeholder: "Valeria" }, "Así sale en la invitación. En una boda: Ana y Luis")),
     crear("div", { className: "dos" }, campo("fecha", "Fecha del evento", { type: "date" }), campo("limite", "Confirmar a más tardar (opcional)", { type: "date" })),
     colores, lugar(1, "Primer lugar", "Misa"), lugar(2, "Segundo lugar (opcional)", "Fiesta"),
+    campo("cancion", "Canción (opcional)", { type: "url", maxLength: 300, placeholder: "https://youtu.be/…", value: e?.cancion ? `https://youtu.be/${e.cancion}` : "" }, "Pega el enlace de YouTube de la canción que escogió. Después abre la muestra y revisa que suene: algunas canciones no dejan ponerse en otras páginas."),
     campo("whatsapp", "WhatsApp del cliente (opcional)", { type: "tel", value: e?.whatsapp?.slice(2) || "" }, "Los invitados verán un botón para avisarle también por WhatsApp."),
     error, crear("div", { className: "acciones" }, crear("button", { type: "submit", className: "fuerte" }, e ? "Guardar" : "Crear evento"), boton("Cancelar", salir)));
 }

@@ -8,3 +8,10 @@
 [data-color="azul-rey"] { --claro: #E3EBFA; --medio: #C7D6F1; --papel: #FFF8F3; --fuerte: #11338A; --hondo: #0A256C; --tinta: #212A3C; --sello: #8C6323; --sello-luz: #D2A568; --sello-sombra: #5B4320; }
 [data-color="lila"] { --claro: #EEE7F8; --medio: #DCCEED; --papel: #FFF8F3; --fuerte: #552B81; --hondo: #422066; --tinta: #2E2639; --sello: #4A1F74; --sello-luz: #8860B9; --sello-sombra: #230B3B; }
 [data-color="negro"] { --claro: #F0EADD; --medio: #DFD4BD; --papel: #FFF8F3; --fuerte: #221E1A; --hondo: #14110E; --tinta: #2D2925; --sello: #8C6323; --sello-luz: #D2A568; --sello-sombra: #5B4320; }
+[data-color="bautizo-olivo"] { --claro: #E2ECF2; --medio: #C5D9E3; --papel: #FFF8F3; --fuerte: #0C466F; --hondo: #063557; --tinta: #1B2C3B; --sello: #8C6323; --sello-luz: #D2A568; --sello-sombra: #5B4320; }
+[data-color="boda-eucalipto"] { --claro: #EBEBE1; --medio: #D7D6C5; --papel: #FFF8F3; --fuerte: #254231; --hondo: #1A3124; --tinta: #1A3023; --sello: #8C6323; --sello-luz: #D2A568; --sello-sombra: #5B4320; }
+[data-color="dinosaurios"] { --claro: #F1EAD7; --medio: #E0D5B2; --papel: #FFF8F3; --fuerte: #21471F; --hondo: #163615; --tinta: #1F2F1E; --sello: #4C2D11; --sello-luz: #8D694C; --sello-sombra: #231103; }
+[data-color="heroe-armadura"] { --claro: #E1EDF3; --medio: #C4D9E4; --papel: #FFF8F3; --fuerte: #04385B; --hondo: #002945; --tinta: #1A2C3B; --sello: #AB4C04; --sello-luz: #F69058; --sello-sombra: #6E3616; }
+[data-color="princesas"] { --claro: #F8E5EB; --medio: #EDCBD6; --papel: #FFF8F3; --fuerte: #902755; --hondo: #752045; --tinta: #39232A; --sello: #8C6323; --sello-luz: #D2A568; --sello-sombra: #5B4320; }
+[data-color="superheroes"] { --claro: #DEEDF8; --medio: #BED9EE; --papel: #FFF8F3; --fuerte: #093690; --hondo: #042871; --tinta: #202A3C; --sello: #951416; --sello-luz: #E9584F; --sello-sombra: #5A0708; }
+[data-color="xv-mariposas"] { --claro: #EEE7F6; --medio: #DDCFEA; --papel: #FFF8F3; --fuerte: #55257E; --hondo: #421B64; --tinta: #2E2639; --sello: #8C6323; --sello-luz: #D2A568; --sello-sombra: #5B4320; }

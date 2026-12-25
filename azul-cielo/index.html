@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 <title>Tienes una invitación</title>
 <meta property="og:title" content="Tienes una invitación">
 <meta property="og:description" content="Toca para abrirla y confirmar si vas.">
@@ -55,6 +55,8 @@
     <h1 id="nombre" class="nombre" tabindex="-1" data-nombre></h1>
     <p class="fecha" id="fecha"></p>
     <p class="para" id="para"></p>
+    <button type="button" class="suave" id="musica" hidden>♪ Escuchar la canción</button>
+    <div class="reproductor" id="reproductor" hidden><button type="button" id="quitar-musica">Quitar la música</button></div>
     <img class="abajo" src="../img/azul-cielo/flores-abajo.webp" alt="" width="478" height="312">
     <p class="baja" aria-hidden="true">Desliza ↓</p>
   </section>
@@ -91,6 +93,7 @@
 </main>
 
 <script src="../js/config.js"></script>
+<script src="../js/disenos.js"></script>
 <script src="../js/comun.js"></script>
 <script src="../js/invitacion.js"></script>
 </body>

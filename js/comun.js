@@ -12,7 +12,8 @@ const TIPOS = {
 };
 // La primera es la de siempre y vive en la raíz; cada una de las demás tiene su carpeta, para que la vista previa de WhatsApp salga de su color
 const COLORES = { rosa: "Rosa", "rosa-mexicano": "Rosa mexicano", rojo: "Rojo", champana: "Champaña", verde: "Verde", turquesa: "Turquesa", "azul-cielo": "Azul cielo", "azul-rey": "Azul rey", lila: "Lila", negro: "Negro" };
-const colorDe = (e) => (e?.color in COLORES ? e.color : "rosa");
+Object.assign(COLORES, DISENOS); // los diseños hechos a la idea de un cliente se escogen igual que un color
+const colorDe = (e) => (Object.hasOwn(COLORES, e?.color || "") ? e.color : "rosa");
 const festejo = (e) => `${TIPOS[e.tipo].de} ${e.nombre}`;
 const aFestejo = (e) => `a ${festejo(e)}`.replace(/^a el /, "al ");
 const mayuscula = (t) => t[0].toUpperCase() + t.slice(1);

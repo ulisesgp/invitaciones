@@ -53,8 +53,26 @@ function terminar() {
   raiz.classList.remove("cerrada");
   invitacion.inert = false;
   $("nombre").focus({ preventScroll: true });
+  tocar();
 }
+// La canción se oye con el reproductor de YouTube, que por sus reglas tiene que quedar a la vista.
+// En Android y computadora empieza sola al abrir la invitación; en iPhone hay que tocar el video.
+function tocar() {
+  if (!evento?.cancion || !$("reproductor").hidden) return;
+  $("reproductor").prepend(crear("iframe", { title: "Canción de la invitación", allow: "autoplay; encrypted-media", referrerPolicy: "strict-origin-when-cross-origin",
+    src: `https://www.youtube-nocookie.com/embed/${evento.cancion}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${evento.cancion}` }));
+  $("reproductor").hidden = false;
+  $("musica").hidden = true;
+}
+function callar() {
+  $("reproductor").querySelector("iframe")?.remove();
+  $("reproductor").hidden = true;
+  $("musica").hidden = !evento?.cancion;
+}
+$("musica").addEventListener("click", tocar);
+$("quitar-musica").addEventListener("click", () => { callar(); $("musica").focus({ preventScroll: true }); });
 function cerrar() {
+  callar();
   pistas.forEach((p) => p.cancel());
   pistas = [];
   $("petalos").replaceChildren();
@@ -137,6 +155,7 @@ function pintar() {
   $("fecha").textContent = enPalabras(evento.fecha, { weekday: "long", day: "numeric", month: "long" });
   $("para").replaceChildren(familia.nombre, crear("small", {}, `Invitación para ${cuantos(familia.lugares, "persona", "personas")}`));
   $("frase").textContent = tipo.frase;
+  $("musica").hidden = !evento.cancion;
   $("lugares").replaceChildren(...[1, 2].filter((n) => evento[`lugar${n}`]).map((n) => {
     const mapa = evento[`mapa${n}`], esEnlace = mapa.startsWith("https://");
     return crear("div", {}, crear("dt", {}, evento[`lugar${n}`]),
