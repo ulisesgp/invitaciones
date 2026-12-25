@@ -24,7 +24,7 @@ button.suave:hover { background: var(--medio); }
 .fondo { top: -10%; width: 100%; height: 110%; object-fit: cover; }
 .portada p { position: absolute; left: 0; right: 0; padding-inline: 1.25rem; }
 .titulo { bottom: calc(50% + var(--an) * .311 + 1.75rem); font: 600 2.1rem/1.05 var(--titulos); }
-.pista { top: calc(50% + var(--an) * .311 + 1.75rem); font-weight: 600; font-size: 1.125rem; }
+.pista { top: calc(50% + var(--an) * .311 + 1.75rem); font-weight: 600; font-size: 1.125rem; text-shadow: 0 0 5px var(--claro), 0 0 10px var(--claro), 0 0 16px var(--claro); }
 .sobre { position: absolute; left: calc(50% - var(--an) / 2); top: calc(50% - var(--an) * .311); display: block; width: var(--an); min-height: 0; height: calc(var(--an) * .6222); padding: 0; border-radius: .2rem; background: none; perspective: 1200px; perspective-origin: 50% 0; box-shadow: 0 3px 5px rgb(70 40 35 / .3), 0 18px 28px rgb(70 40 35 / .35); }
 .sobre:hover { background: none; }
 .sobre:focus-visible { outline-offset: 8px; }
