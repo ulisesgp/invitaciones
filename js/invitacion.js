@@ -30,7 +30,7 @@ function armar() {
   // Pétalos: [imagen, inicio, duración, de dónde sale, a dónde llega (en % del ancho), giro]
   [[1, 0, 7000, 12, 30, 200], [5, 700, 8000, 78, 62, -260], [3, 2200, 7500, 55, 80, 230], [2, 4200, 8000, 88, 70, -190], [6, 5200, 7500, 20, 6, 280], [4, 6400, 7000, 40, 18, -220], [1, 7600, 6000, 70, 90, 210]].forEach(([n, ini, dur, x0, x1, g]) => {
     const petalo = new Image();
-    petalo.src = `img/petalo-${n}.webp`; petalo.alt = ""; petalo.className = "petalo";
+    petalo.src = `${RAIZ}img/${raiz.dataset.color}/petalo-${n}.webp`; petalo.alt = ""; petalo.className = "petalo";
     $("petalos").append(petalo);
     const en = (x, y, a, opacity) => ({ transform: `translate(${x}vw, ${y}vh) rotate(${a}deg) rotateX(${a / 3}deg)`, opacity });
     mover(petalo, [[ini, en(x0, -25, 0, 1), "ease-in-out"], [ini + dur / 2, en((x0 + x1) / 2 + (x1 > x0 ? 7 : -7), 45, g / 2, 1), "ease-in-out"], [Math.min(ini + dur, TOTAL), en(x1, 115, g, 1)]]);
@@ -105,6 +105,8 @@ async function cargar() {
     if (!clave) throw new Error("Este enlace está incompleto. Pide que te lo manden otra vez.");
     const r = await pedir({ accion: esMuestra ? "muestra" : "invitacion", clave });
     ({ evento, familia } = r);
+    // Si después de mandar el enlace le cambiaron el color, se va a la página de ese color
+    if (colorDe(evento) !== raiz.dataset.color) return location.replace(enlaceInvitacion(evento, location.hash.slice(1)));
     $("marca").hidden = !r.muestra;
     pintar();
     $("espera").hidden = true;
@@ -131,7 +133,7 @@ function pintar() {
   // El sello lleva la inicial; en una boda, la de cada quien
   const iniciales = evento.nombre.split(/\s+(?:y|&)\s+/i).slice(0, 2).map((p) => p[0].toUpperCase());
   $("inicial").textContent = iniciales.join("&");
-  $("inicial").style.setProperty("--sello", iniciales.length > 1 ? .062 : .115);
+  $("inicial").style.setProperty("--letra", iniciales.length > 1 ? .062 : .115);
   $("fecha").textContent = enPalabras(evento.fecha, { weekday: "long", day: "numeric", month: "long" });
   $("para").replaceChildren(familia.nombre, crear("small", {}, `Invitación para ${cuantos(familia.lugares, "persona", "personas")}`));
   $("frase").textContent = tipo.frase;

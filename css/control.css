@@ -64,6 +64,16 @@ button:disabled { opacity: .6; cursor: default; }
 .grupo { display: grid; gap: 1rem; padding-top: 1rem !important; border-top: 1px solid var(--linea) !important; }
 .grupo legend { float: left; width: 100%; font: 600 1.5rem/1.1 var(--titulos); } .grupo legend + * { clear: both; }
 
+.colores { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr)); gap: .6rem; margin-top: .4rem; }
+.ficha .colores label { position: relative; padding: .5rem .5rem .35rem; border: 2px solid transparent; border-radius: .5rem; background: #fff; text-align: center; cursor: pointer; }
+.colores label:hover { border-color: rgb(38 35 30 / .3); }
+.ficha .colores label:has(:checked) { border-color: var(--vino); background: var(--vino); color: #fff; }
+.colores label:has(:focus-visible) { outline: 3px solid var(--vino); outline-offset: 2px; }
+.colores input { position: absolute; opacity: 0; }
+.colores img { display: block; width: 100%; height: auto; margin-bottom: .35rem; border-radius: 3px; }
+.cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.cabeza img { flex: none; width: 5.5rem; height: auto; margin-top: .2rem; border-radius: 3px; }
+
 .tarjeta { padding: 1.3rem 1.25rem !important; margin-bottom: 1rem; border: 0 !important; border-radius: .75rem; background: #fff; }
 .tarjeta.terminado { background: var(--crema); }
 .pasos { display: grid; gap: 1rem; }

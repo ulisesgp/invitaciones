@@ -1,0 +1,10 @@
+/* Lo genera herramientas/colores.py; no se edita a mano. */
+[data-color="rosa-mexicano"] { --claro: #FAE4EB; --medio: #F0C9D7; --papel: #FFF8F3; --fuerte: #97054D; --hondo: #7B063E; --tinta: #392229; --sello: #6C0032; --sello-luz: #BA446D; --sello-sombra: #380015; }
+[data-color="rojo"] { --claro: #F7E6E1; --medio: #ECCEC3; --papel: #FFF8F3; --fuerte: #941617; --hondo: #781112; --tinta: #3A2320; --sello: #8C6323; --sello-luz: #D2A568; --sello-sombra: #5B4320; }
+[data-color="champana"] { --claro: #F3E9DC; --medio: #E5D2BA; --papel: #FFF8F3; --fuerte: #6D4024; --hondo: #57331B; --tinta: #382519; --sello: #814C23; --sello-luz: #C78D63; --sello-sombra: #4E3019; }
+[data-color="verde"] { --claro: #E2EFE2; --medio: #C5DDC5; --papel: #FFF8F3; --fuerte: #134B30; --hondo: #0B3A24; --tinta: #1A3023; --sello: #004125; --sello-luz: #45805F; --sello-sombra: #001D0D; }
+[data-color="turquesa"] { --claro: #D9F0EF; --medio: #B4DFDE; --papel: #FFF8F3; --fuerte: #0E5559; --hondo: #004448; --tinta: #112F32; --sello: #005053; --sello-luz: #449195; --sello-sombra: #002B2D; }
+[data-color="azul-cielo"] { --claro: #DFECF9; --medio: #C0D9EF; --papel: #FFF8F3; --fuerte: #18448C; --hondo: #113570; --tinta: #202A3C; --sello: #0F397C; --sello-luz: #4D79C3; --sello-sombra: #051B41; }
+[data-color="azul-rey"] { --claro: #E3EBFA; --medio: #C7D6F1; --papel: #FFF8F3; --fuerte: #11338A; --hondo: #0A256C; --tinta: #212A3C; --sello: #8C6323; --sello-luz: #D2A568; --sello-sombra: #5B4320; }
+[data-color="lila"] { --claro: #EEE7F8; --medio: #DCCEED; --papel: #FFF8F3; --fuerte: #552B81; --hondo: #422066; --tinta: #2E2639; --sello: #4A1F74; --sello-luz: #8860B9; --sello-sombra: #230B3B; }
+[data-color="negro"] { --claro: #F0EADD; --medio: #DFD4BD; --papel: #FFF8F3; --fuerte: #221E1A; --hondo: #14110E; --tinta: #2D2925; --sello: #8C6323; --sello-luz: #D2A568; --sello-sombra: #5B4320; }

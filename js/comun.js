@@ -10,6 +10,9 @@ const TIPOS = {
   baby: { nombre: "Baby shower", titulo: "Baby shower", de: "el baby shower de", frase: "Queremos que nos acompañes" },
   graduacion: { nombre: "Graduación", titulo: "Mi graduación", de: "la graduación de", frase: "Quiero que me acompañes" },
 };
+// La primera es la de siempre y vive en la raíz; cada una de las demás tiene su carpeta, para que la vista previa de WhatsApp salga de su color
+const COLORES = { rosa: "Rosa", "rosa-mexicano": "Rosa mexicano", rojo: "Rojo", champana: "Champaña", verde: "Verde", turquesa: "Turquesa", "azul-cielo": "Azul cielo", "azul-rey": "Azul rey", lila: "Lila", negro: "Negro" };
+const colorDe = (e) => (e?.color in COLORES ? e.color : "rosa");
 const festejo = (e) => `${TIPOS[e.tipo].de} ${e.nombre}`;
 const aFestejo = (e) => `a ${festejo(e)}`.replace(/^a el /, "al ");
 const mayuscula = (t) => t[0].toUpperCase() + t.slice(1);
@@ -19,6 +22,7 @@ const enPalabras = (t, forma = { day: "numeric", month: "long" }) => fechaDe(t).
 const horaDe = (t) => { const [h, m] = t.split(":").map(Number); return `${h % 12 || 12}:${String(m).padStart(2, 0)} ${h < 12 ? "a.m." : "p.m."}`; };
 const wa = (texto, numero = "") => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 const enlace = (carpeta, clave) => new URL(`${carpeta}#${clave}`, RAIZ).href;
+const enlaceInvitacion = (e, clave) => enlace(colorDe(e) === "rosa" ? "" : `${colorDe(e)}/`, clave);
 const RAIZ = new URL("../", document.currentScript.src).href;
 
 async function pedir(cuerpo) {

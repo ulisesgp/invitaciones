@@ -30,6 +30,7 @@ setInterval(revisarUso, 20000);
 document.addEventListener("visibilitychange", () => { if (document.hidden) return; revisarUso(); if (llave && eventos && !ficha) mandar("eventos").then(pintar).catch(() => {}); });
 
 /* ---------- Eventos ---------- */
+const sobreDe = (color, alt = "") => crear("img", { src: `${RAIZ}img/${color}/mini.webp`, alt, width: 300, height: 187 });
 function formulario(e) {
   const id = e?.id || crypto.randomUUID();
   const campo = (nombre, etiqueta, mas = {}, ayuda) => crear("label", {}, etiqueta, crear("input", { type: "text", name: nombre, value: e?.[nombre] || "", autocomplete: "off", ...mas }), ayuda && crear("small", {}, ayuda));
@@ -37,6 +38,8 @@ function formulario(e) {
     crear("div", { className: "dos" }, campo(`lugar${n}`, "Qué es", { maxLength: 30, placeholder: ejemplo }), campo(`hora${n}`, "Hora", { type: "time" })),
     campo(`sitio${n}`, "Nombre del lugar", { maxLength: 120 }), campo(`mapa${n}`, "Dirección o enlace de Google Maps", { maxLength: 400 }));
   const tipo = crear("select", { name: "tipo" }, ...Object.entries(TIPOS).map(([k, t]) => crear("option", { value: k, selected: e?.tipo === k }, t.nombre)));
+  const colores = crear("fieldset", {}, crear("legend", {}, "Color de la invitación"), crear("div", { className: "colores" }, ...Object.entries(COLORES).map(([k, t]) =>
+    crear("label", {}, crear("input", { type: "radio", name: "color", value: k, checked: colorDe(e) === k }), sobreDe(k), crear("span", {}, t)))));
   const error = crear("p", { className: "error", role: "alert" });
   const salir = () => { cerrarFicha(); pintar(); };
   return crear("form", { className: "ficha", noValidate: true, onsubmit: async (ev) => {
@@ -53,7 +56,7 @@ function formulario(e) {
     crear("h2", {}, e ? "Editar evento" : "Evento nuevo"),
     crear("div", { className: "dos" }, crear("label", {}, "Qué evento es", tipo), campo("nombre", "Quién festeja", { maxLength: 40, placeholder: "Valeria" }, "Así sale en la invitación. En una boda: Ana y Luis")),
     crear("div", { className: "dos" }, campo("fecha", "Fecha del evento", { type: "date" }), campo("limite", "Confirmar a más tardar (opcional)", { type: "date" })),
-    lugar(1, "Primer lugar", "Misa"), lugar(2, "Segundo lugar (opcional)", "Fiesta"),
+    colores, lugar(1, "Primer lugar", "Misa"), lugar(2, "Segundo lugar (opcional)", "Fiesta"),
     campo("whatsapp", "WhatsApp del cliente (opcional)", { type: "tel", value: e?.whatsapp?.slice(2) || "" }, "Los invitados verán un botón para avisarle también por WhatsApp."),
     error, crear("div", { className: "acciones" }, crear("button", { type: "submit", className: "fuerte" }, e ? "Guardar" : "Crear evento"), boton("Cancelar", salir)));
 }
@@ -62,11 +65,11 @@ function tarjeta(e) {
   const li = crear("li", { className: `tarjeta${e.termino ? " terminado" : ""}` });
   if (editando === e.id) { li.append(ficha ||= formulario(e)); return li; }
   const hasta = enPalabras(e.hasta, { day: "numeric", month: "long", year: "numeric" });
-  li.append(crear("div", {}, crear("h2", {}, mayuscula(festejo(e))),
+  li.append(crear("div", { className: "cabeza" }, crear("div", {}, crear("h2", {}, mayuscula(festejo(e))),
     crear("p", { className: "nota" }, e.termino ? `Terminó el ${hasta}. Los invitados ya se borraron.` : `${mayuscula(enPalabras(e.fecha, { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}. Activa hasta el ${hasta}.`),
-    !e.termino && crear("p", {}, `${cuantos(e.invitaciones, "invitación", "invitaciones")}, ${cuantos(e.contestaron, "contestó", "contestaron")}, ${cuantos(e.van, "persona va", "personas van")}.`)));
+    !e.termino && crear("p", {}, `${cuantos(e.invitaciones, "invitación", "invitaciones")}, ${cuantos(e.contestaron, "contestó", "contestaron")}, ${cuantos(e.van, "persona va", "personas van")}.`)), sobreDe(colorDe(e), `Color: ${COLORES[colorDe(e)]}`)));
   if (!e.termino) {
-    const muestra = enlace("", `muestra-${e.muestra}`), lista = enlace("lista/", e.clave);
+    const muestra = enlaceInvitacion(e, `muestra-${e.muestra}`), lista = enlace("lista/", e.clave);
     const paso = (titulo, url, mensaje, ver) => crear("div", {}, crear("strong", {}, titulo), crear("div", { className: "acciones" },
       crear("a", { className: "boton fuerte", target: "_blank", rel: "noopener", href: wa(mensaje, e.whatsapp), "aria-label": `Enviar por WhatsApp: ${titulo}` }, "Enviar por WhatsApp"),
       boton("Copiar mensaje", (ev) => copiar(mensaje, ev.currentTarget)), crear("a", { className: "boton", target: "_blank", rel: "noopener", href: url }, ver)));

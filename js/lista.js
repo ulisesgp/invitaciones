@@ -67,7 +67,7 @@ function formulario(i) {
     contador("lugares", "¿Para cuántas personas es?", i?.lugares || 2, "No podrán confirmar más de las que pongas."),
     crear("fieldset", {}, crear("legend", {}, "¿Ya te contestó?"), crear("div", { className: "opciones" }, opcion("", "Todavía no"), opcion("si", "Sí va"), opcion("no", "No puede"))),
     personas, error,
-    crear("div", { className: "acciones" }, crear("button", { type: "submit", className: "fuerte" }, i ? "Guardar" : "Agregar"), boton("Cancelar", salir), i?.respuesta && boton("Copiar su enlace", (e) => copiar(enlace("", i.clave), e.currentTarget))));
+    crear("div", { className: "acciones" }, crear("button", { type: "submit", className: "fuerte" }, i ? "Guardar" : "Agregar"), boton("Cancelar", salir), i?.respuesta && boton("Copiar su enlace", (e) => copiar(enlaceInvitacion(evento, i.clave), e.currentTarget))));
 }
 
 function fila(i) {
@@ -92,7 +92,7 @@ function fila(i) {
     i.llego = e.target.checked ? "si" : ""; pintar(); enfocar(`[data-id="${i.id}"] .llego input`);
     mandar("llego", { id: i.id, valor: i.llego === "si" }).catch(async (error) => { avisar(`No se guardó la llegada de ${i.nombre}. ${error.message}`); i.llego = i.llego ? "" : "si"; pintar(); });
   } }), "Ya llegó"));
-  const url = enlace("", i.clave);
+  const url = enlaceInvitacion(evento, i.clave);
   if (!i.respuesta) acciones.append(crear("a", { className: "boton fuerte enviar", target: "_blank", rel: "noopener", "aria-label": `Enviar por WhatsApp a ${i.nombre}`, href: wa(`¡Hola! Tienes una invitación ${aFestejo(evento)}, para ${cuantos(i.lugares, "persona", "personas")}. Ábrela y confirma si vas:\n${url}`) }, "Enviar por WhatsApp"));
   if (!i.respuesta) acciones.append(boton("Copiar enlace", (e) => copiar(url, e.currentTarget), "", `Copiar el enlace de ${i.nombre}`));
   acciones.append(boton("Editar", () => { cerrarFicha(); editando = i.id; pintar(); enfocar(".ficha input"); }, "editar", `Editar a ${i.nombre}`),
