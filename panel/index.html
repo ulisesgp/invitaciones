@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<title>Panel de invitaciones GP</title>
+<meta name="theme-color" content="#DCE8F4">
+<link rel="icon" href="../img/icono-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../img/icono-celular.png">
+<link rel="stylesheet" href="../css/control.css">
+</head>
+<body>
+<noscript>Esta página necesita JavaScript.</noscript>
+<main id="entrada" class="entrada">
+  <form id="form-pin">
+    <img src="../img/logo-gp.webp" alt="Fotografía y Video GP" width="440" height="223">
+    <h1>Invitaciones</h1>
+    <label for="pin">Escribe el PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required>
+    <p id="error-pin" class="error" role="alert"></p>
+    <button class="fuerte" type="submit">Entrar</button>
+  </form>
+</main>
+<div id="app" hidden>
+  <header class="barra"><img src="../img/logo-gp.webp" alt="Fotografía y Video GP" width="440" height="223"><button type="button" id="salir">Salir</button></header>
+  <main id="contenido" class="angosta"></main>
+</div>
+<div id="aviso" class="aviso" role="status"></div>
+<script src="../js/config.js"></script>
+<script src="../js/comun.js"></script>
+<script src="../js/panel.js"></script>
+</body>
+</html>
